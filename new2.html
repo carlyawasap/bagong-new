@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payroll Program</title>
+  <style>
+    body {
+      background-image: url(ky.JPG);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    .payroll-box {
+      background: white;
+      padding: 20px 30px;
+      border: 2px solid black;
+      border-radius: 10px;
+      width: 360px;
+      box-sizing: border-box;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    .line {
+      display: flex;
+      justify-content: space-between;
+      margin: 6px 0;
+    }
+    .deductions {
+      margin-top: 12px;
+    }
+    .total {
+      font-weight: bold;
+      margin-top: 8px;
+    }
+    .netpay {
+      margin-top: 14px;
+      font-weight: bold;
+      border-top: 1px solid #000;
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="payroll-box">
+    <h2>PAYROLL PROGRAM</h2>
+    <div id="payroll-info"></div>
+    <a href="new.html"><button id="submitBtn">BACK</button></a>
+  </div>
+
+  <script>
+    const data = JSON.parse(localStorage.getItem("payrollData"));
+    if (!data) {
+      document.getElementById('payroll-info').innerHTML = "<p>No data found. Please go back and submit the form.</p>";
+    } else {
+      const rate = parseFloat(data.rate);
+      const days = parseFloat(data.days);
+      const grossPay = rate * days;
+
+      const sss = grossPay * 0.05;
+      const pagibig = grossPay * 0.03;
+      const philhealth = grossPay * 0.02;
+      const tax = grossPay * 0.05;
+      const totalDeduction = sss + pagibig + philhealth + tax;
+      const netPay = grossPay - totalDeduction;
+
+      document.getElementById('payroll-info').innerHTML = `
+        <div class="line"><span><strong>ID:</strong></span><span>${data.id}</span></div>
+        <div class="line"><span><strong>NAME:</strong></span><span>${data.last}, ${data.first} ${data.middle}</span></div>
+        <div class="line"><span><strong>POSITION:</strong></span><span>${data.pos}</span></div>
+
+        <div class="line"><span><strong>RATE:</strong></span><span>${rate.toFixed(2)}</span></div>
+        <div class="line"><span><strong>DAYS:</strong></span><span>${days}</span></div>
+        <div class="line"><span><strong>GROSS PAY:</strong></span><span>${grossPay.toFixed(2)}</span></div>
+
+        <div class="deductions">
+          <center><strong>DEDUCTIONS</strong></center>
+          <div class="line"><span>SSS(5%):</span><span>${sss.toFixed(2)}</span></div>
+          <div class="line"><span>PAG-IBIG(3%):</span><span>${pagibig.toFixed(2)}</span></div>
+          <div class="line"><span>PHILHEALTH(2%):</span><span>${philhealth.toFixed(2)}</span></div>
+          <div class="line"><span>TAX(5%):</span><span>${tax.toFixed(2)}</span></div>
+          <div class="line total"><span>TOTAL DEDUCTION:</span><span>${totalDeduction.toFixed(2)}</span></div>
+        </div>
+
+        <div class="netpay">
+          <div class="line"><span><strong>NET PAY:</strong></span><span>${netPay.toFixed(2)}</span></div>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>

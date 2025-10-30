@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payroll</title>
+  <style>
+    body {
+      background-image: url(IMG_4577.JPG);
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .input-container {
+      background: black;
+      padding: 30px 40px;
+      border: 4px solid #000;
+      border-radius: 10px;
+      width: 400px;
+      box-sizing: border-box;
+    }
+    .input-container h2 {
+      text-align: center;
+      color: gold;
+      margin-bottom: 20px;
+    }
+    .input-container label {
+      display: block;
+      margin: 10px 0 5px;
+      color: gold;
+      font-weight: bold;
+    }
+    .input-container input {
+      width: 100%;
+      padding: 8px;
+      font-size: 1em;
+      box-sizing: border-box;
+    }
+    .input-container button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 10px;
+      font-size: 1em;
+      background: #FFF;
+      border: 2px solid #000;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="input-container">
+    <h2>PAYROLL FORM</h2>
+
+    <label for="idNumber">ID NUMBER</label>
+    <input type="text" id="idNumber" placeholder="Enter ID">
+
+    <label for="lastName">LAST NAME</label>
+    <input type="text" id="lastName" placeholder="Enter Last Name">
+
+    <label for="firstName">FIRST NAME</label>
+    <input type="text" id="firstName" placeholder="Enter First Name">
+
+    <label for="middleName">MIDDLE NAME</label>
+    <input type="text" id="middleName" placeholder="Enter Middle Name">
+
+    <label for="position">POSITION</label>
+    <input type="text" id="position" placeholder="Enter Position">
+
+    <label for="rate">RATE (per day)</label>
+    <input type="number" id="rate" placeholder="Enter Rate">
+
+    <label for="days">WORK DAYS</label>
+    <input type="number" id="days" placeholder="Enter Work Days">
+
+    <a href="new2.html"><button id="submitBtn">SUBMIT</button></a>
+  </div>
+
+  <script>
+    document.getElementById('submitBtn').addEventListener('click', function() {
+      const id   = document.getElementById('idNumber').value.trim();
+      const last = document.getElementById('lastName').value.trim();
+      const first= document.getElementById('firstName').value.trim();
+      const middle= document.getElementById('middleName').value.trim();
+      const pos  = document.getElementById('position').value.trim();
+      const rate = parseFloat(document.getElementById('rate').value);
+      const days = parseFloat(document.getElementById('days').value);
+
+      if (!id || !last || !first || !pos || isNaN(rate) || isNaN(days)) {
+        alert('Please fill all required fields correctly.');
+        return;
+      }
+
+      const data = {
+        id,
+        last,
+        first,
+        middle,
+        pos,
+        rate,
+        days
+      };
+
+      localStorage.setItem('payrollData', JSON.stringify(data));
+
+      window.location.href = 'display.html';
+    });
+  </script>
+
+</body>
+</html>
